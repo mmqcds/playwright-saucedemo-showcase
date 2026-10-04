@@ -10,8 +10,9 @@ A production-grade end-to-end automation showcase demonstrating scalable, determ
 * **Operational Script Matrix** – Implements a structured script footprint to separate rapid, local smoke testing from comprehensive, parallelised cross-browser validation runs.
 * **Cascading Pipeline Observability** – Configures a global `Smoke Setup` project dependency in `playwright.config.js` that executes base connectivity checks prior to triggering multi-browser execution, safeguarding CI resources against systemic environment outages.
 * **Strict Hermetic Isolation** – Tests are designed to run completely independently, preventing shared-state leakage and ensuring reliable execution patterns across concurrent pipelines.
+* **Pragmatic Concurrency Governance** – Global execution is anchored to a single worker (`workers: 1`) within `playwright.config.js` to eliminate local resource contention, socket exhaustion, and matrix deadlocks during development, while allowing CI environments to scale via parallel project configurations.
 * **Localisation Quality Standards** – The entire codebase, including configuration definitions, assertion validation strings, and technical documentation, complies strictly with British English spelling conventions.
-* **Defensive Assertion Strategies** – Final validation checkpoints transition away from brittle exact-string matching, utilising flexible regular expression (`regex`) matchers to remain resilient against minor copy or case-sensitivity updates on the target site.
+* **Defensive Assertion Strategies** – Final validation checkpoints transition away from brittle exact-string matching, utilising flexible regular expression (`regex`) matchers (such as `/SauceCard #\d+/` and `/Thank you for your order!/i`) to remain resilient against minor copy or case-sensitivity updates on the target site.
 
 ## 2. Prerequisites and Quick Start
 
@@ -51,8 +52,7 @@ npm.cmd run test:chromium
 
 ## 3. Operational Script Matrix
 
-The execution architecture separates script profiles to balance developer feedback loops with complete system
-validation environments:
+The execution architecture separates script profiles to balance developer feedback loops with complete system validation environments:
 
 |**NPM Script Command**|**Functional Scope and Behavioural Profile**|**Target Environment**|
 |-|-|-|
