@@ -1,16 +1,16 @@
 # playwright-saucedemo-showcase
 
-A production-grade end-to-end automation showcase demonstrating scalable, deterministic testing patterns using Playwright and JavaScript.
+A public Playwright and JavaScript portfolio project demonstrating end-to-end test automation, reusable page objects, cross-browser testing and GitHub Actions CI.
 
 ## 1. Core Engineering Principles
 
 * **Centralised Configuration** – Brittle, inline environment strings are eliminated by anchoring the entire test infrastructure to a globally managed `baseURL` within `playwright.config.js`.
 * **Page Object Navigation Abstraction** – Encapsulates page locators, interactions, and entry-point navigation (`loginPage.navigate()`) within Page Objects to keep test scripts lean.
 * **Decoupled Test Data Layer** – Centralises static authentication credentials and customer form payloads inside `data/dt-testData.js` to eliminate hardcoded strings.
-* **Operational Script Matrix** – Implements a structured script footprint to separate rapid, local smoke testing from comprehensive, parallelised cross-browser validation runs.
+* **Operational Script Matrix** – Provides scripts for local smoke tests, Chromium debugging, cross-browser validation, UI debugging and report review.
 * **Cascading Pipeline Observability** – Configures a global `Smoke Setup` project dependency in `playwright.config.js` that executes base connectivity checks prior to triggering multi-browser execution, safeguarding CI resources against systemic environment outages.
 * **Strict Hermetic Isolation** – Tests are designed to run completely independently, preventing shared-state leakage and ensuring reliable execution patterns across concurrent pipelines.
-* **Pragmatic Concurrency Governance** – Global execution is anchored to a single worker (`workers: 1`) within `playwright.config.js` to eliminate local resource contention, socket exhaustion, and matrix deadlocks during development, while allowing CI environments to scale via parallel project configurations.
+* **Pragmatic Concurrency Governance** – Sets a single worker (`workers: 1`) within `playwright.config.js` to reduce resource contention and run the configured browser projects sequentially.
 * **Localisation Quality Standards** – The entire codebase, including configuration definitions, assertion validation strings, and technical documentation, complies strictly with British English spelling conventions.
 * **Defensive Assertion Strategies** – Final validation checkpoints transition away from brittle exact-string matching, utilising flexible regular expression (`regex`) matchers (such as `/SauceCard #\d+/` and `/Thank you for your order!/i`) to remain resilient against minor copy or case-sensitivity updates on the target site.
 
@@ -58,7 +58,7 @@ The execution architecture separates script profiles to balance developer feedba
 |-|-|-|
 |`npm test`|Executes the default Playwright test suite using native engine configurations.|CI Baseline|
 |`npm run test:chromium`|Launches the test suite exclusively on the Chromium browser engine. Optimised for fast local debugging cycles.|Local Development|
-|`npm run test:matrix`|Triggers parallel execution across the full browser matrix (Chromium, Firefox, and WebKit).|Pre-Merge Gate|
+|`npm run test:matrix`|Runs the suite across Chromium, Firefox and WebKit using the configured worker limit.|Local cross-browser validation|
 |`npm run test:ui`|Launches the interactive Playwright UI Mode runner, exposing full visual time-travel debugging capabilities.|Local Debugging|
 |`npm run test:report`|Serves the automatically generated static HTML test report for post-execution analytical review.|Diagnostic Analysis|
 
