@@ -1,6 +1,6 @@
 # playwright-saucedemo-showcase
 
-A public Playwright and JavaScript portfolio project demonstrating end-to-end test automation, reusable page objects, cross-browser testing and GitHub Actions CI.
+A practical end-to-end test automation showcase demonstrating structured, maintainable testing practices using Playwright and JavaScript.
 
 ## 1. Core Engineering Principles
 
@@ -8,8 +8,8 @@ A public Playwright and JavaScript portfolio project demonstrating end-to-end te
 * **Page Object Navigation Abstraction** – Encapsulates page locators, interactions, and entry-point navigation (`loginPage.navigate()`) within Page Objects to keep test scripts lean.
 * **Decoupled Test Data Layer** – Centralises static authentication credentials and customer form payloads inside `data/dt-testData.js` to eliminate hardcoded strings.
 * **Operational Script Matrix** – Provides scripts for local smoke tests, Chromium debugging, cross-browser validation, UI debugging and report review.
-* **Cascading Pipeline Observability** – Configures a global `Smoke Setup` project dependency in `playwright.config.js` that executes base connectivity checks prior to triggering multi-browser execution, safeguarding CI resources against systemic environment outages.
-* **Strict Hermetic Isolation** – Tests are designed to run completely independently, preventing shared-state leakage and ensuring reliable execution patterns across concurrent pipelines.
+* **Pre-Test Connectivity Checks** – A Playwright smoke test verifies that the target application is accessible before running the full cross-browser test suite, avoiding unnecessary execution when the application is unavailable.
+* **Independent Test Execution** – Tests run independently, avoiding shared state and ensuring consistent results when executed individually or in parallel.
 * **Pragmatic Concurrency Governance** – Sets a single worker (`workers: 1`) within `playwright.config.js` to reduce resource contention and run the configured browser projects sequentially.
 * **Localisation Quality Standards** – The entire codebase, including configuration definitions, assertion validation strings, and technical documentation, complies strictly with British English spelling conventions.
 * **Defensive Assertion Strategies** – Final validation checkpoints transition away from brittle exact-string matching, utilising flexible regular expression (`regex`) matchers (such as `/SauceCard #\d+/` and `/Thank you for your order!/i`) to remain resilient against minor copy or case-sensitivity updates on the target site.
